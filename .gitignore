@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Tauri
+**/src-tauri/target/
+**/src-tauri/gen/
+**/src-tauri/icons/*.png
+**/src-tauri/icons/*.icns
+**/src-tauri/icons/*.ico
+
+# Local data and model weights
+.models/
+models/
+model-cache/
+.cache/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# User projects / test outputs
+*.posterproj/
+projects/
+outputs/
+samples/private/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Built UI copied into the Python package
+services/ai-engine/src/poster_engine/static/

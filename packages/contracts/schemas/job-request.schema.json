@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poster processing job request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "operations"
+  ],
+  "properties": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mimeType": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ]
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "ocr",
+          "segmentation",
+          "inpainting",
+          "compose"
+        ]
+      }
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "device": {
+          "enum": [
+            "auto",
+            "cpu",
+            "cuda"
+          ]
+        },
+        "maxLongEdge": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 12000
+        }
+      }
+    }
+  }
+}
