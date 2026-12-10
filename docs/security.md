@@ -2,6 +2,19 @@
 
 Poster Editor is designed for local, offline processing. “Offline” is a product requirement, not a claim that every dependency installer or initial model acquisition is offline.
 
+## Status in v1.0
+
+Implemented and tested: loopback-only binding, `Host` and `Origin` checks, a required custom header
+(so other websites are stopped by CORS), content-based image validation with size limits, a strict
+Content-Security-Policy, and validation of project files. No telemetry or network use.
+
+Not yet: the per-launch token is supported (`POSTER_ENGINE_TOKEN`) but only the future desktop host
+will set it. Until then, **other programs running on your computer can call the engine.** They could
+use CPU time, but the engine stores nothing and cannot read your files.
+
+To report a vulnerability, use "Report a vulnerability" on the repository's Security tab rather than
+a public issue.
+
 ## Required controls before release
 
 - Bind the AI API to `127.0.0.1` only.

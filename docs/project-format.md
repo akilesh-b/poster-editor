@@ -1,8 +1,19 @@
 # Project File Format
 
+## What v1.0 saves
+
+A `.posterproj` file is a zip with the layout described below (`project.json` plus `assets/`). On
+opening, it is checked against the JSON Schema, every asset's SHA-256 is verified, and unpacked size
+is capped. v1.0 reads `text` and `image` layers. Two things go beyond the example:
+
+- `metadata.covers[]` lists the patches that erase original pixels: `id`, `assetId`, `active`, `x`,
+  `y`, `width`, `height`. A layer names its patch with `content.coverId`.
+- `content.pristine: true` marks a text layer nobody has edited. Draw nothing for it, because the
+  original pixels are still showing.
+
 ## Overview
 
-A project is a directory ending in `.posterproj`. `project.json` is a versioned JSON manifest. Image assets are stored beneath `assets/` and referenced with relative paths.
+A project uses this layout, zipped into one `.posterproj` file. `project.json` is a versioned JSON manifest. Image assets are stored beneath `assets/` and referenced with relative paths.
 
 The canonical schema is `packages/contracts/schemas/project.schema.json`.
 

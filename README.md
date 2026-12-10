@@ -1,68 +1,75 @@
 # Poster Editor
 
-A local-first desktop application for turning flattened poster images into editable, layered projects.
+**Change one thing on a poster. Keep the rest.**
 
-## Architecture
+Open a finished poster image (PNG, JPEG or WebP). Poster Editor finds the text so you can fix a
+price, a date or a name, and leaves every other pixel alone. It runs entirely on your computer.
 
-- **Desktop:** Tauri 2, React, TypeScript, Rust
-- **AI service:** Python 3.12+, FastAPI, Pydantic
-- **Communication:** authenticated loopback HTTP API using versioned JSON contracts
-- **Project format:** versioned JSON manifest plus local asset files
-- **Target platforms:** Linux first, Windows second
-- **Runtime model:** fully offline after the application and required model weights are installed
+![Poster Editor with a market poster open and its price selected](docs/images/editor.png)
 
-## Repository layout
+## Why
 
-```text
-poster-editor/
-├── apps/
-│   └── desktop/              # Tauri + React + TypeScript application
-├── services/
-│   └── ai-engine/            # FastAPI AI service
-├── packages/
-│   └── contracts/            # Shared JSON Schemas and API contract
-├── docs/                     # Architecture, security, development guides
-├── scripts/                  # Developer convenience scripts
-├── .gitignore
-└── README.md
-```
+AI tools and flattened exports give you one picture. Asking an AI to change the date often changes
+the layout and faces too. Poster Editor takes the image apart instead of regenerating it, so an
+edit changes only what you edited.
 
-## Current foundation status
+## What it does
 
-This repository is a production-oriented **starting foundation**, not a finished editor. It includes:
-- Tauri desktop shell and React UI starter
-- Python FastAPI service with health and capability endpoints
-- Versioned project and processing-job contracts
-- Architecture and security documentation
-- Linux-first setup instructions and a Windows follow-on guide
-- A mock processing endpoint to validate desktop-to-engine communication before model integration
+- **Finds text** and turns each line into an editable layer, matched to the closest bundled font
+- **Rebuilds the background** behind text you change
+- **Mark text**: drag a box around a line it missed
+- **Cut out**: drag a box around an object to lift it onto its own layer
+- Move, resize, rotate, reorder, hide, lock, undo and redo
+- Add your own text and images
+- Saves `.posterproj` projects; exports PNG and JPG at full size
 
-The mock endpoint does not perform OCR, segmentation, or inpainting yet.
+## Install
 
-## Quick start
-
-See [Linux setup](docs/setup-linux.md). For the AI service alone:
+You need Python 3.12 or newer, and [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html)
+for text detection. On Ubuntu or Debian:
 
 ```bash
-cd services/ai-engine
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-python -m poster_engine
+sudo apt install tesseract-ocr pipx
 ```
 
-The API listens on `127.0.0.1:8765` by default. OpenAPI docs are available at `http://127.0.0.1:8765/docs` while the service is running.
+Then install the wheel from the [latest release](https://github.com/akilesh-b/poster-editor/releases/latest):
 
-## Important product guarantees
+```bash
+pipx install https://github.com/akilesh-b/poster-editor/releases/download/v1.0.0/poster_editor-1.0.0-py3-none-any.whl
+poster-editor
+```
 
-1. Original input images are never overwritten.
-2. Projects are saved as a manifest plus assets, not as opaque application state.
-3. Model weights are not bundled into Git or the base desktop installer.
-4. The AI service binds to loopback only; it is not a network server.
-5. The app must remain useful without GPU acceleration. CPU fallback is a supported mode.
-6. Model downloads are an explicit setup action. Inference itself must not require internet access.
+Your browser opens at `http://127.0.0.1:8765`. Try it with [the demo poster](samples/demo-poster.png).
 
-## Development status
+v1 is tested on Ubuntu 24.04. Windows and macOS should work but are untested.
 
-See [architecture](docs/architecture.md), [project format](docs/project-format.md), [API contract](docs/api-contract.md), and [roadmap](docs/roadmap.md).
+## Shortcuts
+
+| Key | Action |
+|---|---|
+| `V` / `T` / `C` | Select / Mark text / Cut out |
+| `Ctrl+Z` / `Ctrl+Shift+Z` | Undo / redo |
+| `Ctrl+S` | Save project |
+| Arrows (with `Shift`: 10 px) | Move layer |
+| `[` / `]` | Send back / bring forward |
+| `Delete` | Erase the layer from the poster |
+| `Ctrl` + scroll | Zoom |
+
+## Limits
+
+- Tesseract misses some text: in our tests it found 113 of 129 lines (88%) on 30 synthetic posters.
+  Stylised, tilted and very large lettering are the usual misses. Use Mark text for those.
+- Edited text uses one of six bundled fonts, not the poster's original font.
+- Latin script and English only. Text effects such as outlines and shadows are not recreated.
+- Backgrounds rebuild very well on flat colour and gradients, and less well over detailed photos.
+
+## Documentation
+
+- [Project analysis and development plan](docs/project-plan.md): start here
+- [Development setup](docs/setup-linux.md) ([Windows](docs/setup-windows.md))
+- [Architecture](docs/architecture.md), [API](docs/api-contract.md), [project format](docs/project-format.md)
+- [Security](docs/security.md), [roadmap](docs/roadmap.md), [contributing](CONTRIBUTING.md)
+
+## License
+
+[MIT](LICENSE). Bundled fonts are under the SIL Open Font License.

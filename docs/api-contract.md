@@ -1,28 +1,39 @@
-# AI Engine API Contract
+# Engine API
 
-Base path: `/api/v1`
+Local only. Every `/api` route requires all of:
 
-The API is local-only. In packaged builds, all routes except health/readiness require a per-session bearer token. The token is supplied by the Rust host and must not be embedded in frontend bundles.
+- a loopback `Host` (and `Origin`, if the browser sends one)
+- the header `X-Poster-Editor: 1`
+- `Authorization: Bearer <token>`, if `POSTER_ENGINE_TOKEN` is set
 
-## Endpoints
+| Method | Path | Body | Returns |
+|---|---|---|---|
+| GET | `/health` | | `status`, `api_version`, `engine_version` |
+| GET | `/api/v1/capabilities` | | Available operations and models |
+| POST | `/api/v1/analyze` | image bytes | `width`, `height`, `texts[]`, `warnings[]` |
+| POST | `/api/v1/text?x&y&width&height` | image bytes | One text region from inside the rectangle |
+| POST | `/api/v1/cutout?x&y&width&height` | image bytes | `box`, `image`, `background` |
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/health` | Liveness and API version |
-| GET | `/api/v1/capabilities` | Runtime and model capabilities |
-| POST | `/api/v1/jobs/mock` | Development-only contract smoke test |
+Images are raw PNG, JPEG or WebP bytes, up to 25 MB and 25 megapixels. Rectangles are whole pixels,
+at least 8 × 8. Returned images are PNG `data:` URLs.
 
-## Job lifecycle (planned)
+A text region:
 
-The production processing API will use asynchronous jobs:
+```json
+{
+  "text": "Summer sale",
+  "box": { "x": 80, "y": 90, "width": 900, "height": 180 },
+  "confidence": 0.94,
+  "color": "#152238",
+  "background": "#ffffff",
+  "patch": { "box": { "x": 70, "y": 80, "width": 920, "height": 200 }, "image": "data:image/png;base64,..." }
+}
+```
 
-- `POST /api/v1/jobs` creates a job and returns `jobId`.
-- `GET /api/v1/jobs/{jobId}` returns status and progress.
-- `POST /api/v1/jobs/{jobId}/cancel` requests cancellation.
-- `GET /api/v1/jobs/{jobId}/result` returns a project draft or result reference.
+`box` fits the visible letters. Painting `patch` on the poster erases that line and nothing else.
 
-The job request/result schemas are in `packages/contracts/schemas/`. The mock endpoint is deliberately separate and must be removed or disabled in production.
+Errors return `{"detail": "..."}`: 401 bad token, 403 not our interface, 413 too large, 422 unusable
+image or rectangle.
 
-## Compatibility
-
-The engine health response includes `apiVersion`. The desktop must reject incompatible major API versions and show a user-readable diagnostic.
+Processing is synchronous, one request at a time. The `job-*.schema.json` files describe a planned
+asynchronous version and are not implemented.

@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - name: Check the tag matches the package version
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" services/ai-engine/pyproject.toml
+      - run: pip install build
+      - run: cd apps/desktop && npm ci && npm test
+      - run: ./scripts/build.sh
+      - name: Test the built package
+        run: |
+          pip install "$(ls services/ai-engine/dist/*.whl)" pytest httpx
+          cd services/ai-engine && pytest -o pythonpath=
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "$GITHUB_REF_NAME" services/ai-engine/dist/* --title "Poster Editor ${GITHUB_REF_NAME#v}" --notes-file docs/release-notes.md

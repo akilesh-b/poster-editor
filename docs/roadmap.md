@@ -1,43 +1,26 @@
-# Product Roadmap
+# Roadmap
 
-## Foundation — current
+## v1.0: edit the text on a poster (released)
 
-- [x] Repository boundaries
-- [x] Desktop shell starter
-- [x] FastAPI service starter
-- [x] Versioned project schema
-- [x] Security and setup documentation
-- [ ] Production sidecar lifecycle and token handoff
-- [ ] Automated contract validation in CI
+- [x] Image loading with size and safety limits
+- [x] Text detection, font matching and background rebuilding
+- [x] Mark text and Cut out tools
+- [x] Layers: select, move, resize, rotate, reorder, hide, lock, undo and redo
+- [x] Save and open projects, export PNG and JPG
+- [x] Installable package, CI and automated release
 
-## AI engine v0.1
+## Next
 
-1. Image loading, validation, and preprocessing.
-2. OCR adapter returning text, boxes, and confidence.
-3. Segmentation adapter returning masks and preview assets.
-4. Background reconstruction adapter.
-5. Layer assembly and project export.
-6. Test corpus covering promotions, events, product posters, and overlapping objects.
+- **v1.1** Better detection (PaddleOCR), public accuracy test set, tilted text, installed fonts
+- **v1.2** Tauri desktop app with a bundled engine, autosave, Windows
+- **v2** Automatic object detection, stronger inpainting, vector shapes, PSD and SVG export
 
-## Editor v0.1
+The reasoning is in the [project plan](project-plan.md).
 
-- Canvas rendering and zoom/pan
-- Layer list and selection
-- Move, resize, rotate, show/hide, lock
-- Editable text layer
-- Image layer replacement
-- Undo/redo
-- Save/open project
-- PNG export
+## Quality gates for every release
 
-## Quality gates
-
-- No original file overwrite.
-- Project save/open round-trip tests.
-- Schema validation on every generated project.
-- API authentication and path traversal tests.
-- OCR and segmentation evaluated on a documented poster test set.
-- CPU fallback tested.
-- Peak RAM/VRAM and processing time recorded.
-- Linux clean-machine install tested before Windows port.
-- All bundled dependencies, fonts, and model licenses reviewed for commercial distribution.
+- The original file is never overwritten
+- An unedited poster exports pixel-identical
+- Projects survive a save and reopen unchanged
+- API protection and file validation tests pass
+- Dependency, font and model licences are reviewed

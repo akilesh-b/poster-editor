@@ -1,7 +1,7 @@
 {
   "name": "poster-editor-desktop",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,10 +9,18 @@
     "preview": "vite preview",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
-    "tauri:build": "tauri build"
+    "tauri:build": "tauri build",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@tauri-apps/api": "^2.0.0",
+    "@cfworker/json-schema": "^4.1.8",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
+    "@fontsource/roboto-slab": "^5.3.1",
+    "fflate": "^0.8.4",
     "konva": "^9.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -23,8 +31,10 @@
     "@tauri-apps/cli": "^2.0.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "typescript": "~5.6.0",
-    "vite": "^5.4.0"
-  }
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "license": "MIT"
 }

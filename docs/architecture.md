@@ -1,5 +1,10 @@
 # System Architecture
 
+> **This is the target design.** v1.0 implements part of it: the editor runs in the browser, served
+> by the Python engine, with Tesseract and OpenCV on the CPU. The Rust host, sidecar lifecycle and
+> model manager below are planned for v1.2 and later. See the [project plan](project-plan.md) for
+> what exists today.
+
 ## 1. Product goals
 
 Poster Editor imports a flattened poster image and helps a designer recover editable elements: text, visual objects, shapes, and background. The designer can correct AI results and edit the resulting layers manually.

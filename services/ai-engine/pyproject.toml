@@ -1,29 +1,43 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "poster-editor-engine"
-version = "0.1.0"
-description = "Local AI processing service for Poster Editor"
+name = "poster-editor"
+version = "1.0.0"
+description = "Turn a flat poster image into editable layers, locally and offline"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1.0",
-  "uvicorn[standard]>=0.30,<1.0",
+  "uvicorn>=0.30,<1.0",
   "pydantic>=2.8,<3.0",
-  "pydantic-settings>=2.4,<3.0"
+  "pydantic-settings>=2.4,<3.0",
+  "numpy>=1.26",
+  "opencv-python-headless>=4.10",
+  "pillow>=11",
 ]
+
+[project.urls]
+Homepage = "https://github.com/akilesh-b/poster-editor"
+
+[project.scripts]
+poster-editor = "poster_engine.__main__:main"
 
 [project.optional-dependencies]
 dev = [
   "pytest>=8.3,<9.0",
   "httpx>=0.27,<1.0",
   "ruff>=0.6,<1.0",
-  "mypy>=1.11,<2.0"
+  "build>=1.2",
 ]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+poster_engine = ["static/**/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

@@ -1,5 +1,6 @@
 from typing import Literal
-from pydantic import BaseModel, Field
+
+from pydantic import BaseModel
 
 
 class HealthResponse(BaseModel):
@@ -15,11 +16,37 @@ class CapabilitiesResponse(BaseModel):
     model_status: dict[str, str]
 
 
-class MockJobRequest(BaseModel):
-    sample_name: str = Field(default="sample-poster", min_length=1, max_length=100)
+class Box(BaseModel):
+    x: int
+    y: int
+    width: int
+    height: int
 
 
-class MockJobResponse(BaseModel):
-    status: Literal["accepted"]
-    message: str
-    sample_name: str
+class Patch(BaseModel):
+    box: Box
+    image: str
+
+
+class TextRegion(BaseModel):
+    text: str
+    box: Box
+    confidence: float
+    color: str
+    background: str
+    # Transparent PNG that erases this line, and only this line, from the poster.
+    patch: Patch
+
+
+class AnalyzeResponse(BaseModel):
+    width: int
+    height: int
+    texts: list[TextRegion]
+    warnings: list[str]
+
+
+class CutoutResponse(BaseModel):
+    box: Box
+    # Transparent PNG of the object, and a patch that erases it from the poster (same box).
+    image: str
+    background: str
